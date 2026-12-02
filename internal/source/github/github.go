@@ -1,4 +1,3 @@
-// Package github turns GitHub webhook deliveries into events.
 package github
 
 import (
@@ -15,22 +14,17 @@ import (
 	"github.com/davidnlopes/notifications-relay/internal/event"
 )
 
-// ErrInvalidSignature means that the delivery was not signed with the configured secret.
 var ErrInvalidSignature = errors.New("invalid webhook signature")
 
-// Source verifies and parses the deliveries of one GitHub webhook.
 type Source struct {
 	name   string
 	secret []byte
 }
 
-// New returns a source that verifies deliveries with secret.
 func New(name, secret string) *Source {
 	return &Source{name: name, secret: []byte(secret)}
 }
 
-// Parse verifies a delivery and returns its events. Deliveries for event types
-// or actions that the relay does not handle return no events and no error.
 func (s *Source) Parse(header http.Header, body []byte) ([]event.Event, error) {
 	if !s.validSignature(header.Get("X-Hub-Signature-256"), body) {
 		return nil, ErrInvalidSignature

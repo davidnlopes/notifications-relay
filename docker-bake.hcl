@@ -1,9 +1,7 @@
-# VERSION is set by the release workflow. Without it the image gets no tags, as on pull requests.
 variable "VERSION" {
   default = ""
 }
 
-# GitHub Actions sets this on every runner; the default only applies to local builds.
 variable "GITHUB_REPOSITORY" {
   default = "local/notifications-relay"
 }
@@ -16,7 +14,6 @@ variable "IMAGE" {
   default = "ghcr.io/${lower(GITHUB_REPOSITORY)}"
 }
 
-# Padding keeps the indexes valid when VERSION is empty.
 variable "VERSION_PARTS" {
   default = split(".", "${VERSION}.0.0")
 }

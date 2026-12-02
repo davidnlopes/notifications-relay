@@ -1,4 +1,3 @@
-// Package discord posts events to a Discord channel through an incoming webhook.
 package discord
 
 import (
@@ -17,7 +16,6 @@ import (
 	"github.com/davidnlopes/notifications-relay/internal/event"
 )
 
-// Discord rejects embeds above these lengths.
 const (
 	maxTitleRunes       = 256
 	maxDescriptionRunes = 4096
@@ -29,17 +27,13 @@ const (
 	colorFailure = 0xED4245
 )
 
-// maxRetryWait caps how long a rate-limited send waits, because the caller
-// is holding a webhook delivery open.
 const maxRetryWait = 3 * time.Second
 
-// Sink posts to one Discord webhook.
 type Sink struct {
 	webhookURL string
 	client     *http.Client
 }
 
-// New returns a sink for webhookURL.
 func New(webhookURL string, client *http.Client) *Sink {
 	return &Sink{webhookURL: webhookURL, client: client}
 }
@@ -60,7 +54,6 @@ type allowedMentions struct {
 	Parse []string `json:"parse"`
 }
 
-// Send posts the event, and retries once if Discord asks it to wait briefly.
 func (s *Sink) Send(ctx context.Context, e event.Event) error {
 	payload, err := json.Marshal(message{
 		Embeds: []embed{{
@@ -69,7 +62,6 @@ func (s *Sink) Send(ctx context.Context, e event.Event) error {
 			Description: truncate(e.Text, maxDescriptionRunes),
 			Color:       color(e.Level),
 		}},
-		// Event text comes from third parties, so it must not be able to ping @everyone.
 		AllowedMentions: allowedMentions{Parse: []string{}},
 	})
 	if err != nil {
@@ -92,7 +84,6 @@ func (s *Sink) Send(ctx context.Context, e event.Event) error {
 	return err
 }
 
-// post returns how long to wait before a retry when Discord rate-limits the request.
 func (s *Sink) post(ctx context.Context, payload []byte) (time.Duration, error) {
 	request, err := http.NewRequestWithContext(ctx, http.MethodPost, s.webhookURL, bytes.NewReader(payload))
 	if err != nil {
@@ -120,7 +111,6 @@ func (s *Sink) post(ctx context.Context, payload []byte) (time.Duration, error) 
 	return 0, nil
 }
 
-// redact removes the webhook URL from transport errors, because the URL contains the webhook token.
 func redact(err error) error {
 	var urlError *url.Error
 	if errors.As(err, &urlError) {

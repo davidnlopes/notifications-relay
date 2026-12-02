@@ -1,5 +1,3 @@
-// Command notifications-relay receives webhooks, filters them with configured
-// routes, and posts the matching events to chat channels.
 package main
 
 import (

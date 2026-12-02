@@ -20,7 +20,6 @@ jobs:
       new_release_published: ${{ steps.release.outputs.new_release_published }}
       new_release_version: ${{ steps.release.outputs.new_release_version }}
     steps:
-      # The built-in token cannot bypass the ruleset that restricts creating v* tags.
       - name: Create release token
         id: release-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -39,7 +38,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ steps.release-token.outputs.token }}
 
-  # Runs in this workflow because tags that GITHUB_TOKEN pushes do not trigger other workflows.
   image:
     name: Publish image
     needs: release

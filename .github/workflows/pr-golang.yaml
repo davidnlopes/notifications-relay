@@ -4,10 +4,10 @@ on:
     types: [opened, reopened, synchronize]
 
 permissions:
-  contents: read # Required: allow read access to the content for analysis.
-  pull-requests: read # Optional: allow read access to pull request. Use with `only-new-issues` option.
-  checks: write # Optional: allow write access to checks to allow the action to annotate code in the PR.
-  statuses: write # needed for setting the status of the PR
+  contents: read
+  pull-requests: read
+  checks: write
+  statuses: write
 
 concurrency:
   group: ${{ github.ref }}-golang-checks

@@ -4,7 +4,7 @@ on:
     types: [opened, reopened, synchronize]
 
 permissions:
-  contents: read # Required: allow read access to the content for analysis.
+  contents: read
 
 concurrency:
   group: ${{ github.ref }}-docker-build

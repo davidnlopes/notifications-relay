@@ -1,4 +1,3 @@
-// Package relay is the HTTP server that moves events from sources to sinks.
 package relay
 
 import (
@@ -14,20 +13,16 @@ import (
 	"github.com/davidnlopes/notifications-relay/internal/route"
 )
 
-// deliveryTimeout keeps fan-out inside the 10 seconds that GitHub waits for a response.
 const deliveryTimeout = 8 * time.Second
 
-// Source verifies a webhook delivery and turns it into events.
 type Source interface {
 	Parse(header http.Header, body []byte) ([]event.Event, error)
 }
 
-// Sink delivers an event to a destination.
 type Sink interface {
 	Send(ctx context.Context, e event.Event) error
 }
 
-// Options are the settings of a Handler.
 type Options struct {
 	Sources     map[string]Source
 	Sinks       map[string]Sink
@@ -37,10 +32,6 @@ type Options struct {
 	Logger      *slog.Logger
 }
 
-// NewHandler returns the relay HTTP API:
-//
-//	POST /hooks/{source}  receives a webhook delivery
-//	GET  /healthz         reports that the process is serving requests
 func NewHandler(options Options) http.Handler {
 	h := &handler{options: options, inFlight: make(chan struct{}, options.MaxInFlight)}
 	mux := http.NewServeMux()
@@ -57,8 +48,6 @@ type handler struct {
 }
 
 func (h *handler) receive(w http.ResponseWriter, r *http.Request) {
-	// Bodies are read before they can be verified, so this cap is what bounds
-	// the memory that unauthenticated requests can use.
 	select {
 	case h.inFlight <- struct{}{}:
 		defer func() { <-h.inFlight }()
@@ -97,15 +86,12 @@ func (h *handler) receive(w http.ResponseWriter, r *http.Request) {
 	defer cancel()
 
 	if !h.dispatch(ctx, logger, events) {
-		// A failed status makes the failure visible to the sender, and lets the
-		// operator redeliver the webhook where the sender supports that.
 		w.WriteHeader(http.StatusBadGateway)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// dispatch reports whether every matching sink accepted its events.
 func (h *handler) dispatch(ctx context.Context, logger *slog.Logger, events []event.Event) bool {
 	var (
 		group     sync.WaitGroup

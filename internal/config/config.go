@@ -1,4 +1,3 @@
-// Package config loads and validates the relay configuration file.
 package config
 
 import (
@@ -26,11 +25,8 @@ const (
 	defaultMaxInFlight = 16
 )
 
-// A source name becomes part of the webhook path.
 var sourceName = regexp.MustCompile(`^[a-z0-9][a-z0-9_-]*$`)
 
-// Config is the relay configuration. Secrets stay out of the file: each secret
-// field names the environment variable that holds the value.
 type Config struct {
 	Server  Server   `yaml:"server"`
 	Sources []Source `yaml:"sources"`
@@ -38,32 +34,26 @@ type Config struct {
 	Routes  []Route  `yaml:"routes"`
 }
 
-// Server holds the HTTP server settings.
 type Server struct {
 	Listen      string `yaml:"listen"`
 	MaxBodySize int64  `yaml:"max_body_bytes"`
 	MaxInFlight int    `yaml:"max_in_flight"`
 }
 
-// Source receives webhooks at /hooks/<name>.
 type Source struct {
 	Name      string `yaml:"name"`
 	Type      string `yaml:"type"`
 	SecretEnv string `yaml:"secret_env"`
-	// Secret holds the value read from SecretEnv.
-	Secret string `yaml:"-"`
+	Secret    string `yaml:"-"`
 }
 
-// Sink is a destination for events.
 type Sink struct {
 	Name          string `yaml:"name"`
 	Type          string `yaml:"type"`
 	WebhookURLEnv string `yaml:"webhook_url_env"`
-	// WebhookURL holds the value read from WebhookURLEnv.
-	WebhookURL string `yaml:"-"`
+	WebhookURL    string `yaml:"-"`
 }
 
-// Route sends matching events to sinks.
 type Route struct {
 	Name    string           `yaml:"name"`
 	Sources []string         `yaml:"sources"`
@@ -73,7 +63,6 @@ type Route struct {
 	Sinks   []string         `yaml:"sinks"`
 }
 
-// Load reads the file at path, fills in defaults, and resolves secrets with lookupEnv.
 func Load(path string, lookupEnv func(string) (string, bool)) (*Config, error) {
 	data, err := os.ReadFile(path)
 	if err != nil {
@@ -103,7 +92,6 @@ func Load(path string, lookupEnv func(string) (string, bool)) (*Config, error) {
 	return &cfg, nil
 }
 
-// RelayRoutes converts the configured routes for the router.
 func (c *Config) RelayRoutes() []route.Route {
 	routes := make([]route.Route, 0, len(c.Routes))
 	for _, r := range c.Routes {

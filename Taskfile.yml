@@ -12,6 +12,7 @@ vars:
 includes:
   go: .taskfiles/golang.yml
   docker: .taskfiles/docker.yml
+  lint: .taskfiles/lint.yml
 
 tasks:
   ready:

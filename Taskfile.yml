@@ -15,6 +15,17 @@ includes:
   lint: .taskfiles/lint.yml
 
 tasks:
+  quality:gates:
+    desc: Run every gate named in quality.md
+    deps:
+      - go:fmt-check
+      - go:tidy-check
+      - go:golangci
+      - go:test
+      - go:build
+      - lint:yaml
+      - lint:actions
+
   ready:
     desc: Format, tidy, lint, and test the code
     cmds:

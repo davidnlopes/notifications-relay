@@ -66,8 +66,7 @@ func (h *handler) receive(w http.ResponseWriter, r *http.Request) {
 
 	body, err := io.ReadAll(http.MaxBytesReader(w, r.Body, h.options.MaxBodySize))
 	if err != nil {
-		var tooLarge *http.MaxBytesError
-		if errors.As(err, &tooLarge) {
+		if _, ok := errors.AsType[*http.MaxBytesError](err); ok {
 			w.WriteHeader(http.StatusRequestEntityTooLarge)
 			return
 		}
@@ -103,16 +102,14 @@ func (h *handler) dispatch(ctx context.Context, logger *slog.Logger, events []ev
 		logger.Info("received event", "type", e.Type, "sinks", sinks)
 		for _, name := range sinks {
 			sink := h.options.Sinks[name]
-			group.Add(1)
-			go func() {
-				defer group.Done()
+			group.Go(func() {
 				if err := sink.Send(ctx, e); err != nil {
 					logger.Error("delivery failed", "type", e.Type, "sink", name, "error", err)
 					mutex.Lock()
 					succeeded = false
 					mutex.Unlock()
 				}
-			}()
+			})
 		}
 	}
 	group.Wait()

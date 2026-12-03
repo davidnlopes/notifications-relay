@@ -21,4 +21,5 @@ tasks:
       - task: go:fmt
       - task: go:tidy
       - task: go:lint
+      - task: go:golangci
       - task: go:test

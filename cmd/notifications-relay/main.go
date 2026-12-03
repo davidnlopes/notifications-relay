@@ -84,8 +84,7 @@ func run(logger *slog.Logger) error {
 func buildHandler(cfg *config.Config, logger *slog.Logger) http.Handler {
 	sources := make(map[string]relay.Source, len(cfg.Sources))
 	for _, source := range cfg.Sources {
-		switch source.Type {
-		case config.SourceTypeGitHub:
+		if source.Type == config.SourceTypeGitHub {
 			sources[source.Name] = github.New(source.Name, source.Secret)
 		}
 	}
@@ -93,8 +92,7 @@ func buildHandler(cfg *config.Config, logger *slog.Logger) http.Handler {
 	client := &http.Client{Timeout: sinkHTTPTimeout}
 	sinks := make(map[string]relay.Sink, len(cfg.Sinks))
 	for _, sink := range cfg.Sinks {
-		switch sink.Type {
-		case config.SinkTypeDiscord:
+		if sink.Type == config.SinkTypeDiscord {
 			sinks[sink.Name] = discord.New(sink.WebhookURL, client)
 		}
 	}

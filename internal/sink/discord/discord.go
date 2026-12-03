@@ -95,7 +95,7 @@ func (s *Sink) post(ctx context.Context, payload []byte) (time.Duration, error) 
 	if err != nil {
 		return 0, redact(err)
 	}
-	defer response.Body.Close()
+	defer func() { _ = response.Body.Close() }()
 	_, _ = io.Copy(io.Discard, io.LimitReader(response.Body, 64*1024))
 
 	if response.StatusCode == http.StatusTooManyRequests {
@@ -112,8 +112,7 @@ func (s *Sink) post(ctx context.Context, payload []byte) (time.Duration, error) 
 }
 
 func redact(err error) error {
-	var urlError *url.Error
-	if errors.As(err, &urlError) {
+	if urlError, ok := errors.AsType[*url.Error](err); ok {
 		return fmt.Errorf("post to discord: %w", urlError.Err)
 	}
 	return errors.New("post to discord failed")

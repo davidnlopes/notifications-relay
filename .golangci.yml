@@ -1,0 +1,39 @@
+version: "2"
+linters:
+  default: standard
+  enable:
+    - errorlint
+    - gocritic
+    - exhaustive
+    - gosec
+    - contextcheck
+    - errchkjson
+    - unconvert
+    - usestdlibvars
+    - usetesting
+    - testifylint
+    - modernize
+    - copyloopvar
+    - durationcheck
+    - rowserrcheck
+    - sqlclosecheck
+    - nilnil
+    - misspell
+  settings:
+    exhaustive:
+      default-signifies-exhaustive: true
+    gocritic:
+      disabled-checks: [captLocal]
+    gosec:
+      excludes: [G115]
+  exclusions:
+    generated: lax
+    rules:
+      - path: _test\.go
+        linters: [gosec]
+      - path: internal/config/config\.go
+        text: G304
+        linters: [gosec]
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0

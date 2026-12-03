@@ -20,5 +20,5 @@ jobs:
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
     with:
-      buildCommand: task go:lint go:build
+      buildCommand: task go:lint go:golangci go:build
       testCommand: task go:test

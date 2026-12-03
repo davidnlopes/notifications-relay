@@ -137,11 +137,9 @@ func TestReceiveShedsRequestsAboveTheInFlightLimit(t *testing.T) {
 
 	var group sync.WaitGroup
 	for range 2 {
-		group.Add(1)
-		go func() {
-			defer group.Done()
+		group.Go(func() {
 			post(handler, "/hooks/test", "{}")
-		}()
+		})
 		<-source.entered
 	}
 

@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   quality-gates:
-    name: Quality gates
+    name: Quality Gate
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code

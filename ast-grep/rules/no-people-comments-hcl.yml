@@ -1,0 +1,13 @@
+id: no-people-comments-hcl
+language: hcl
+severity: error
+message: Comment is written for people, not read by a tool
+rule:
+  kind: comment
+  not:
+    any:
+      - regex: '^#cloud-config$'
+      - regex: '^#\s*tflint-ignore'
+      - regex: '^#\s*renovate:'
+ignores:
+  - '**/.terraform.lock.hcl'

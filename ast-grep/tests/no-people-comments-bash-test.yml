@@ -1,0 +1,20 @@
+id: no-people-comments-bash
+valid:
+  - |
+    #!/usr/bin/env bash
+    set -eu
+  - |
+    #!/bin/sh
+    # shellcheck disable=SC2086
+    echo $x
+invalid:
+  - |
+    #!/bin/sh
+    # Print nothing when the agent has no token yet.
+    set -eu
+  - |
+    set -eu
+    #!/bin/sh
+  - |
+    # build stage
+    FROM alpine:3.25

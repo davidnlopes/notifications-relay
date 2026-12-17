@@ -1,0 +1,7 @@
+id: no-people-comments-hcl
+valid:
+  - "#cloud-config\npackages: []\n"
+  - "# tflint-ignore: terraform_unused_declarations\nvariable \"a\" {}\n"
+invalid:
+  - "# The grant of the first host.\ndata \"x\" \"y\" {}\n"
+  - "variable \"a\" {\n  # why\n  default = 1\n}\n"

@@ -1,0 +1,20 @@
+id: no-people-comments-go
+language: go
+severity: error
+message: Comment is written for people, not read by a tool
+rule:
+  kind: comment
+  not:
+    any:
+      - regex: '^//go:'
+      - inside:
+          has:
+            kind: ERROR
+      - inside:
+          kind: source_file
+          has:
+            kind: comment
+            regex: '(?i)do not edit'
+            precedes:
+              kind: package_clause
+              stopBy: end

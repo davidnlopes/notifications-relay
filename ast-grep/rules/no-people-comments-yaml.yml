@@ -1,0 +1,14 @@
+id: no-people-comments-yaml
+language: yaml
+severity: error
+message: Comment is written for people, not read by a tool
+rule:
+  kind: comment
+  not:
+    any:
+      - regex: '^# renovate:'
+      - regex: '^#\s*(yamllint|noqa)\b'
+      - all:
+          - regex: '^# v[0-9]'
+          - follows:
+              regex: 'uses:\s+\S+@[0-9a-f]{40}$'

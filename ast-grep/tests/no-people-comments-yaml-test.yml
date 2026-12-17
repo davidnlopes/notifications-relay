@@ -1,0 +1,9 @@
+id: no-people-comments-yaml
+valid:
+  - "        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7\n"
+  - "  # renovate: datasource=helm depName=flux2\n  FLUX: 1\n"
+  - "- name: Read it  # noqa: command-instead-of-module\n"
+  - "a: 1  # yamllint disable-line rule:line-length\n"
+invalid:
+  - "    # A runner whose container cannot resolve GitHub stays up.\n    a: 1\n"
+  - "      - uses: actions/checkout@v4 # v7\n"

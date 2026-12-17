@@ -16,7 +16,7 @@ includes:
 
 tasks:
   quality:gates:
-    desc: Run every gate named in quality.md
+    desc: Run every gate named in QUALITY.md
     deps:
       - go:fmt-check
       - go:tidy-check

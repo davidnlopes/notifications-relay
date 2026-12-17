@@ -7,10 +7,14 @@ rule:
   not:
     any:
       - regex: '^//go:'
-      - inside: { has: { kind: ERROR } }
+      - inside:
+          has:
+            kind: ERROR
       - inside:
           kind: source_file
           has:
             kind: comment
             regex: '(?i)do not edit'
-            precedes: { kind: package_clause, stopBy: end }
+            precedes:
+              kind: package_clause
+              stopBy: end

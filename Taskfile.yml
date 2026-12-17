@@ -25,6 +25,8 @@ tasks:
       - go:build
       - lint:yaml
       - lint:actions
+      - lint:ast-grep
+      - lint:ast-grep-test
 
   ready:
     desc: Format, tidy, lint, and test the code

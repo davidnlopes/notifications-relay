@@ -1,6 +1,6 @@
 # Quality gates
 
-Quality gates encode what a correct change on this project looks like. Run the deterministic gates locally before opening a pull request, and use your own judgment to assess the judgment gates.
+Quality gates encode what a correct change on this project looks like. Run the deterministic gates locally before opening a pull request, and use your own judgment to assess the judgment gates (if they exist).
 
 ## Deterministic gates
 
@@ -9,12 +9,7 @@ Quality gates encode what a correct change on this project looks like. Run the d
 | Go static checks | `task go:fmt-check go:tidy-check go:golangci` | The Go code is gofmt -s clean, passes golangci-lint, and go.mod and go.sum are tidy. |
 | Go tests and build | `task go:test go:build` | The Go unit tests pass and the relay binary builds. |
 | YAML and workflows | `task lint:yaml lint:actions` | Every tracked YAML file passes yamllint --strict and the workflows pass actionlint. |
-
-## Judgment gates
-
-| Name | Description | Purpose |
-| --- | --- | --- |
-| Commit type | The pull request title is a Conventional Commit whose type and scope match the change, and a breaking change is marked as one. | The squash merge makes the title the commit, and semantic-release derives the version and release notes from it. |
+| Comments | `task lint:ast-grep` and `task lint:ast-grep-test` | No Go, YAML or HCL file or Dockerfile keeps a comment written for people, only comments a tool reads, and the rules' own tests pass. |
 
 ## Changing the quality gates
 
